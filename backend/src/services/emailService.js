@@ -61,7 +61,8 @@ async function sendTrackedEmail(intake, type, message) {
 }
 
 async function sendPortalInvite(intake) {
-  const portalUrl = `${process.env.CLIENT_URL || 'http://localhost:5173'}/portal/${intake.token}`
+  const clientUrl = (process.env.CLIENT_URL || 'https://mlf-test.vercel.app').replace(/\/+$/, '')
+  const portalUrl = `${clientUrl}/portal/${intake.token}`
   await sendTrackedEmail(intake, 'INVITE', {
     from: process.env.EMAIL_FROM,
     to: [intake.clientEmail],
