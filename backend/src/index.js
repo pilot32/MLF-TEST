@@ -15,9 +15,13 @@ const emailService = require('./services/emailService')
 const app = express()
 const port = process.env.PORT || 5000
 const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173'
-const corsOrigins = (process.env.CORS_ORIGINS || clientUrl)
-  .split(',')
-  .map((origin) => origin.trim())
+const corsOrigins = [
+  'http://localhost:5173',
+  'https://mlf-test.vercel.app',
+  clientUrl,
+  ...(process.env.CORS_ORIGINS || '').split(','),
+]
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
   .filter(Boolean)
 
 // Tracks whether the email service was set up successfully at startup
