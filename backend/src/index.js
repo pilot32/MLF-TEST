@@ -15,6 +15,10 @@ const emailService = require('./services/emailService')
 const app = express()
 const port = process.env.PORT || 5000
 const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173'
+const corsOrigins = (process.env.CORS_ORIGINS || clientUrl)
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean)
 
 // Tracks whether the email service was set up successfully at startup
 let emailStatus = { connected: false, error: null }
@@ -56,7 +60,7 @@ async function checkEmailService() {
   return emailStatus
 }
 
-app.use(cors({ origin: clientUrl }))
+app.use(cors({ origin: corsOrigins }))
 app.use(express.json({ limit: '2mb' }))
 app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')))
 
